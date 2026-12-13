@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerPathAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='main.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CareerPathAI</h1>
+
+    <p>
+        Upload your resume and enter your target role.
+    </p>
+
+    <form action="/evaluate"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Upload Resume</label>
+
+        <input type="file"
+               name="resume"
+               required>
+
+        <label>Target Role</label>
+
+        <input type="text"
+               name="role"
+               placeholder="Data Scientist"
+               required>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        {{ result|safe }}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
